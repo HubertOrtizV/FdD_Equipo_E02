@@ -55,7 +55,7 @@ Nos interesa trabajar en los siguientes **Objetivos de Desarrollo Sostenible (OD
 | <img src="/Recursos/Imágenes/Hubert.jpg" width="90"/> | **Ortiz Villegas Hubert Hernando** | Líder del equipo | Innovación social, sostenibilidad |
 | <img src="/Recursos/Imágenes/Alimer.jpg" width="90"/> | **Venegas Cartolin Alimer** | Responsable de investigación | Gestión ambiental, desarrollo comunitario |
 | <img src="/Recursos/Imágenes/Juan.jpg" width="90"/> | **Rios Villar Juan de Dios** | Diseñador/a | Diseño de prototipos, creatividad aplicada |
-| <img src="/Recursos/Imágenes/Stefani.jpg" width="90"/> | **Stefani Magallanes** | Encargado/a de documentación | Comunicación científica, redacción técnica |
+| <img src="/Recursos/Imágenes/stefani.jpg" width="90"/> | **Stefani Magallanes** | Encargado/a de documentación | Comunicación científica, redacción técnica |
 | <img src="/Recursos/Imágenes/Aldair.jpg" width="90"/> | **Vargas Moreno Aldayer Pablo** | Programador/a - Modelador/a | Programación, análisis de datos, simulación |
 
 ---
