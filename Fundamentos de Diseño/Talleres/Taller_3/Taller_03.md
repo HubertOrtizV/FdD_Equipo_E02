@@ -41,7 +41,7 @@ Esta tesis analiza cómo transitar de un sistema tradicional de manejo de basura
 
 Este proyecto propone un contenedor de diseño industrial denominado **Thinkblue**, destinado al reuso y recolección de aguas residuales domésticas, como las del baño o lavadero, en los hogares de Lima Metropolitana. Su objetivo principal es optimizar el consumo de agua potable y fomentar hábitos de consumo responsable mediante una solución de diseño que integra aspectos funcionales, emocionales y socioambientales para facilitar su adopción cotidiana en las viviendas **(5)**.
 
-### 3.3. Aplicación de las TIC para la mejora de la eficiencia energética en la pequeña y mediana empresa
+### 2.3. Aplicación de las TIC para la mejora de la eficiencia energética en la pequeña y mediana empresa
 
 Esta tesis propone la implementación de un sistema de submedición eléctrica basado en **Tecnologías de la Información y Comunicación (TIC)** para monitorear el consumo de energía en pequeñas y medianas empresas (PyMEs). El proyecto busca registrar y analizar los consumos en puntos críticos de la instalación en tiempo real, permitiendo identificar ineficiencias, reducir costos operativos y optimizar el uso de la energía para mejorar la competitividad y sostenibilidad de las empresas **(6)**.
 
