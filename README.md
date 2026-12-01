@@ -83,7 +83,7 @@ Tras evaluar tres conceptos de solución mediante una **Matriz de Pugh**, se sel
 * **Indicador visual LED RGB:** Reporta localmente el estado operativo del sistema (humedad óptima, ciclo de riego activo o alerta de depósito vacío).
 
 ### 3. Subsistema Mecánico, Hidráulico y de Energía
-* **Estructura impresa en 3D (PETG):** Carcasa compacta (≤ 18 × 20 × 17.8 cm) con juntas de silicona y prensaestopas para garantizar aislamiento frente a humedad y salpicaduras (grado IP54).
+* **Estructura impresa en 3D (PLA):** Carcasa compacta (≤ 18 × 20 × 17.8 cm) con juntas de silicona y prensaestopas para garantizar aislamiento frente a humedad y salpicaduras (grado IP54).
 * **Reservorio y riego por goteo:** Depósito con capacidad útil de **1.5 a 2.0 litros** (autonomía aproximada de 7 días) impulsado por una microbomba sumergible de **1.0 – 1.2 L/min** conmutada electrónicamente mediante un **MOSFET**.
 * **Alimentación:** Suministro regulado continuo de **5V DC** con protección mediante diodo *flyback*.
 
