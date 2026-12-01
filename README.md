@@ -79,19 +79,20 @@ Tras evaluar tres conceptos de solución mediante una **Matriz de Pugh**, se sel
 * **Sensor ambiental DHT11:** Registra la temperatura y humedad relativa del aire para condicionar el riego ante factores climáticos.
 
 ### 2. Subsistema de Control y Procesamiento
-* **Microcontrolador ESP32 con Wi-Fi nativo:** Procesa las señales analógicas/digitales, filtra el ruido de lectura y ejecuta la lógica de histéresis (30% – 45%) junto con un corte de seguridad de 15 segundos.
+* **Microcontrolador ESP32 con Wi-Fi nativo:** Procesa las señales analógicas/digitales, filtra el ruido de lectura y ejecuta la lógica de histéresis (40% – 55%) junto con un corte de seguridad de 15 segundos.
 * **Indicador visual LED RGB:** Reporta localmente el estado operativo del sistema (humedad óptima, ciclo de riego activo o alerta de depósito vacío).
 
 ### 3. Subsistema Mecánico, Hidráulico y de Energía
-* **Estructura impresa en 3D (PETG):** Carcasa compacta (≤ 15 × 15 × 10 cm) con juntas de silicona y prensaestopas para garantizar aislamiento frente a humedad y salpicaduras (grado IP54).
+* **Estructura impresa en 3D (PETG):** Carcasa compacta (≤ 18 × 20 × 17.8 cm) con juntas de silicona y prensaestopas para garantizar aislamiento frente a humedad y salpicaduras (grado IP54).
 * **Reservorio y riego por goteo:** Depósito con capacidad útil de **1.5 a 2.0 litros** (autonomía aproximada de 7 días) impulsado por una microbomba sumergible de **1.0 – 1.2 L/min** conmutada electrónicamente mediante un **MOSFET**.
 * **Alimentación:** Suministro regulado continuo de **5V DC** con protección mediante diodo *flyback*.
 
 ### 4. Telemetría y Software (¿Qué hacemos con la información?)
-Los datos capturados son enviados vía **MQTT sobre Wi-Fi** hacia una plataforma en la nube (**Blynk / Ubidots**). Esto permite al usuario:
-* Visualizar en tiempo real la humedad del suelo, temperatura y estado de la bomba desde un dashboard web o móvil.
-* Consultar gráficas históricas de consumo hídrico y tiempos de activación.
-* Recibir alertas inmediatas cuando el tanque requiera recarga de agua.
+Los datos capturados por el microcontrolador se envían por **HTTP/HTTPS sobre Wi-Fi**, mediante solicitudes POST en formato **JSON**, a la API REST de **Supabase**. Ahí se guardan en una base de datos **PostgreSQL** en la nube. Esto permite al usuario:
+
+* **Ver en tiempo real** la humedad del suelo, la temperatura y el estado de la bomba desde un dashboard web o móvil conectado a Supabase, que se actualiza al instante con Supabase Realtime.
+* **Consultar el historial** de consumo de agua y tiempos de activación de la bomba con gráficas generadas a partir de los registros almacenados en la base de datos.
+* **Recibir alertas inmediatas** cuando el tanque necesite recarga de agua. Un trigger o una Edge Function de Supabase detecta el nivel bajo y envía la notificación.
 
 ---
 
