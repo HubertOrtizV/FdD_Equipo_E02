@@ -49,7 +49,7 @@ Optimizar el uso del agua y el consumo energético en sistemas de riego de espac
 
 **Objetivos específicos:**
 1. **Monitorear variables críticas:** Medir en tiempo real la humedad volumétrica del suelo (0%–100%), el nivel de agua del reservorio y la temperatura/humedad ambiental.
-2. **Automatizar el riego por demanda:** Implementar un algoritmo de control con histéresis (activación con humedad < 30% y corte al alcanzar 45%) y un temporizador de seguridad de 15 segundos para evitar encharcamientos.
+2. **Automatizar el riego por demanda:** Implementar un algoritmo de control con histéresis (activación con humedad < 40% y corte al alcanzar 55%) y un temporizador de seguridad de 15 segundos para evitar encharcamientos.
 3. **Gestionar telemetría remota:** Transmitir los datos mediante Wi-Fi hacia un dashboard en la nube para visualizar indicadores históricos y emitir alertas locales y remotas ante niveles críticos de agua.
 
 ---
