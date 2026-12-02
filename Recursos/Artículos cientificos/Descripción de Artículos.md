@@ -29,4 +29,3 @@ Este documento presenta los cuadros técnicos de los artículos científicos ide
 | **Aporte** | El aporte principal de este trabajo radica en su arquitectura de tres capas (sensado, procesamiento local en el borde y visualización en la nube), que fundamenta el funcionamiento autónomo de SIRAM-IoT: el microcontrolador ESP32 toma la decisión local de riego a partir de sensores capacitivos y ambientales, mientras transmite la telemetría vía Wi-Fi hacia Supabase y el dashboard web sin depender de la nube para operar. |
 ```[cite: 96, 97, 98]
 
-¿Necesitas también el cuadro resumen comparativo de los artículos o los cuadros técnicos de las **tesis de repositorios** (sección 3.3.2)?
