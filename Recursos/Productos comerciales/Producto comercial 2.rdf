@@ -1,0 +1,36 @@
+<rdf:RDF
+ xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+ xmlns:z="http://www.zotero.org/namespaces/export#"
+ xmlns:dcterms="http://purl.org/dc/terms/"
+ xmlns:bib="http://purl.org/net/biblio#"
+ xmlns:foaf="http://xmlns.com/foaf/0.1/"
+ xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <bib:Document rdf:about="https://phyn.com/">
+        <z:itemType>webpage</z:itemType>
+        <dcterms:isPartOf>
+           <z:Website></z:Website>
+        </dcterms:isPartOf>
+        <bib:authors>
+            <rdf:Seq>
+                <rdf:li>
+                    <foaf:Person>
+                       <foaf:surname>Phyn LLC</foaf:surname>
+                    </foaf:Person>
+                </rdf:li>
+            </rdf:Seq>
+        </bib:authors>
+        <dc:title>Phyn Plus - protect your home from leaks, save money, conserve water</dc:title>
+        <dcterms:abstract>Asistente mecatrónico para la tubería
+matriz que mide fluctuaciones de
+presión 240 veces por segundo; detecta
+fugas silenciosas o roturas y acciona
+una electroválvula de corte automático
+para prevenir desperdicios e
+inundaciones.</dcterms:abstract>
+        <dc:date>2023</dc:date>
+        <dc:identifier>
+           <dcterms:URI><rdf:value>https://phyn.com/</rdf:value></dcterms:URI>
+        </dc:identifier>
+        <dcterms:dateSubmitted>2026-09-02 15:34:56</dcterms:dateSubmitted>
+    </bib:Document>
+</rdf:RDF>
