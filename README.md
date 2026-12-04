@@ -24,7 +24,7 @@ Nuestro propósito es aplicar la metodología de diseño en ingeniería para des
 | <img src="/Recursos/Imágenes/Alimer.jpg" width="90"/> | **Venegas Cartolin, Alimer** | Responsable de investigación | Gestión ambiental, desarrollo comunitario | alimer.venegas@upch.pe |
 | <img src="/Recursos/Imágenes/Juan.jpg" width="90"/> | **Rios Villar, Juan de Dios** | Diseñador de prototipo | Diseño de prototipos, creatividad aplicada | juan.rios@upch.pe |
 | <img src="/Recursos/Imágenes/stefani.jpg" width="90"/> | **Magallanes Levano, Stefani Xiomara** | Encargada de documentación | Comunicación científica, redacción técnica | stefani.magallanes@upch.pe |
-| <img src="/Recursos/Imágenes/Aldayer.jpg" width="90"/> | **Vargas Moreno, Aldayer Pablo** | Programador y modelador | Programación, análisis de datos, simulación | aldayer.vargas@upch.pe |
+| <img src="/Recursos/Imágenes/Aldayer.jpeg" width="90"/> | **Vargas Moreno, Aldayer Pablo** | Programador y modelador | Programación, análisis de datos, simulación | aldayer.vargas@upch.pe |
 
 ---
 
