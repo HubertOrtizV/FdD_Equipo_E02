@@ -96,7 +96,7 @@ Los datos capturados por el microcontrolador se envían por **HTTP/HTTPS sobre W
 ---
 
 ## 📐 Alcance
-El proyecto abarca el diseño conceptual, modelado 3D, integración electrónica y validación de un prototipo funcional de bajo costo (**S/. 50.00 – S/. 100.00**) orientado a jardineras residenciales, huertos urbanos y espacios verdes municipales. El sistema es escalable a múltiples plantas mediante líneas de goteo y permite evaluar cuantitativamente la eficiencia hídrica comparando el consumo del riego tradicional frente al riego automatizado.
+El proyecto abarca el diseño conceptual, modelado 3D, integración electrónica y validación de un prototipo funcional de bajo costo (**S/. 100.00 – S/. 150.00**) orientado a jardineras residenciales, huertos urbanos y espacios verdes municipales. El sistema es escalable a múltiples plantas mediante líneas de goteo y permite evaluar cuantitativamente la eficiencia hídrica comparando el consumo del riego tradicional frente al riego automatizado.
 
 ---
 
