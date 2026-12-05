@@ -22,6 +22,7 @@
 #include <DHT.h>
 #include <ArduinoJson.h>
 #include "secrets.h"
+#include <esp_system.h>   // esp_reset_reason()
 
 // ------------------------- Pines (según esquemático) -----------------
 constexpr uint8_t PIN_DHT       = 4;
@@ -50,9 +51,11 @@ constexpr bool FLOTADOR_CERRADO_SIGNIFICA_AGUA = false;  // calibrado: LOW = tan
 constexpr float    UMBRAL_REGAR_PCT   = 40.0f;    // regar si baja de esto
 constexpr float    UMBRAL_PARAR_PCT   = 55.0f;    // cortar la dosis si ya llegó aquí
 constexpr uint32_t BOMBA_MAX_MS       = 15000;    // DOSIS por riego (ajustar con el caudal medido)
-constexpr uint32_t PAUSA_ENTRE_RIEGOS = 30UL * 1000UL;   // MODO PRUEBA: 30 s // 20 min para que el agua se distribuya
+constexpr uint32_t PAUSA_ENTRE_RIEGOS = 20UL * 60UL * 1000UL;  // 20 min para que el agua se distribuya
 constexpr uint8_t  MAX_RIEGOS_24H     = 4;        // límite de seguridad anti-inundación
 constexpr uint32_t ESPERA_INICIAL_MS  = 60000;    // primer riego posible 1 min tras encender
+constexpr uint32_t ESPERA_TRAS_CAIDA  = 300000;   // 5 min si el arranque anterior fue por caída de voltaje
+constexpr uint32_t RAMPA_BOMBA_MS     = 600;      // arranque suave: reduce el pico de corriente
 
 // ------------------------- Tiempos -----------------------------------
 constexpr uint32_t PERIODO_LECTURA_MS = 2500;     // DHT11: mínimo 1 s
@@ -81,6 +84,8 @@ uint32_t ultimaLecturaMs   = 0;
 uint32_t ultimoEnvioMs     = 0;
 uint32_t ultimoIntentoWifi = 0;
 bool     enviarAhora       = false;
+bool     yaRego            = false;   // ¿hubo algún riego desde que encendió?
+uint32_t esperaInicialMs   = ESPERA_INICIAL_MS;
 
 bool enviarLectura();   // declaración adelantada
 
@@ -151,16 +156,23 @@ void encenderBomba() {
   bombaEncendida = true;
   enviarLectura();
   ultimoEnvioMs = millis();
-  digitalWrite(PIN_BOMBA, HIGH);
+  // Arranque suave con PWM: sube de 30 % a 100 % en RAMPA_BOMBA_MS.
+  // Evita el pico de corriente que hace caer los 5 V y reinicia el ESP32.
+  for (int duty = 77; duty <= 255; duty += 9) {
+    analogWrite(PIN_BOMBA, duty);
+    delay(RAMPA_BOMBA_MS / 20);
+  }
+  analogWrite(PIN_BOMBA, 255);
   bombaInicioMs = millis();
   Serial.println(">> Bomba ENCENDIDA");
 }
 
 void apagarBomba(const char* motivo) {
   if (!bombaEncendida) return;
-  digitalWrite(PIN_BOMBA, LOW);          // primero apagar (seguridad)
+  analogWrite(PIN_BOMBA, 0);             // primero apagar (seguridad)
   bombaEncendida = false;
   ultimaParadaMs = millis();
+  yaRego = true;
   Serial.printf(">> Bomba APAGADA (%s)\n", motivo);
   enviarAhora = true;                    // el envío se hace en loop()
 }
@@ -196,7 +208,8 @@ void controlarRiego() {
     return;
   }
 
-  bool pausaCumplida = (ahora - ultimaParadaMs) >= PAUSA_ENTRE_RIEGOS;
+  bool pausaCumplida = yaRego ? (ahora - ultimaParadaMs) >= PAUSA_ENTRE_RIEGOS
+                              : ahora >= esperaInicialMs;
   if (lectura.valida && lectura.hayAgua && pausaCumplida &&
       lectura.sueloPct < UMBRAL_REGAR_PCT) {
     if (riegosUltimas24h() >= MAX_RIEGOS_24H) {
@@ -293,8 +306,14 @@ void setup() {
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   ultimoIntentoWifi = millis();
 
-  // Primer riego posible ESPERA_INICIAL_MS después de encender
-  ultimaParadaMs = millis() - (PAUSA_ENTRE_RIEGOS - ESPERA_INICIAL_MS);
+  // Si el reinicio anterior fue por caída de voltaje (típico al arrancar
+  // la bomba con alimentación insuficiente), esperar más antes de regar
+  // para no entrar en un ciclo de reinicios.
+  if (esp_reset_reason() == ESP_RST_BROWNOUT) {
+    esperaInicialMs = ESPERA_TRAS_CAIDA;
+    Serial.println("!! El ESP32 se reinicio por CAIDA DE VOLTAJE (brownout).");
+    Serial.println("!! Revisa la alimentacion de la bomba. Riego en pausa 5 min.");
+  }
 }
 
 void loop() {

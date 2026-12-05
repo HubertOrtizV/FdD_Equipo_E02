@@ -154,13 +154,13 @@ end $$;
 
 -- ---------------------------------------------------------------------
 -- 7. Registrar tu ESP32
---    CAMBIA 'GhxyQUio3-WM1h2ixEYiGiffL-7T5S17lLMQOQyl' por un texto largo y aleatorio
+--    CAMBIA 'MI_TOKEN_SECRETO_LARGO' por un texto largo y aleatorio
 --    (mínimo 20 caracteres). El MISMO texto va en secrets.h del ESP32.
 -- ---------------------------------------------------------------------
 insert into public.dispositivos (id, nombre, token_hash)
 values (
   'siram-01',
   'SIRAM-IoT prototipo',
-  extensions.crypt('GhxyQUio3-WM1h2ixEYiGiffL-7T5S17lLMQOQyl', extensions.gen_salt('bf'))
+  extensions.crypt('MI_TOKEN_SECRETO_LARGO', extensions.gen_salt('bf'))
 )
 on conflict (id) do update set token_hash = excluded.token_hash;
