@@ -133,4 +133,3 @@ El proyecto abarca el diseño conceptual, modelado 3D, integración electrónica
 
 ## 📌 Resumen Final
 Este repositorio documenta el desarrollo integral del proyecto **SIRAM-IoT** elaborado por el **Equipo 02** de Fundamentos de Diseño (UPCH). A través de la integración de sensores capacitivos, control embebido con ESP32, riego por goteo y monitoreo en la nube, la propuesta ofrece una solución práctica, escalable y de bajo costo para optimizar el uso del agua y la energía en espacios verdes urbanos.
-```[cite: 1, 2, 3, 4, 5, 16, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 30, 33, 34, 41, 48, 51, 53, 57, 58, 59, 60].
